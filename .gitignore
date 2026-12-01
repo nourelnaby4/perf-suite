@@ -1,0 +1,15 @@
+# Test run outputs (keep directory structure via .gitkeep)
+results/*
+!results/.gitkeep
+
+# Local project profiles containing secrets/tokens (keep example template)
+profiles/*.env
+!profiles/example-project.env
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
