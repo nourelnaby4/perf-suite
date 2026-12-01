@@ -74,7 +74,7 @@ if ! docker ps --format '{{.Names}}' | grep -qx "${K6_CONTAINER}"; then
   exit 1
 fi
 
-SAFE_PROJECT="$(echo "${PROJECT_NAME}" | tr -cs 'A-Za-z0-9._-' '-')"
+SAFE_PROJECT="$(printf '%s' "${PROJECT_NAME}" | tr -cs 'A-Za-z0-9._-' '-')"
 TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
 RUN_ID="${SAFE_PROJECT}_${CASE_NAME}_${TIMESTAMP}"
 RUN_DIR="${SCRIPT_DIR}/results/${RUN_ID}"
@@ -145,7 +145,7 @@ docker exec \
   -e "K6_SUMMARY_DIR=/results/${RUN_ID}" \
   -e "K6_CASE=${CASE_NAME}" \
   "${K6_CONTAINER}" \
-  k6 run "/scripts/cases/${CASE_NAME}.js" "${EXTRA_K6_ARGS[@]}" \
+  k6 run --summary-trend-stats="avg,min,med,max,p(90),p(95),p(99)" "/scripts/cases/${CASE_NAME}.js" "${EXTRA_K6_ARGS[@]}" \
   2>&1 | tee "${K6_LOG}"
 K6_EXIT_CODE="${PIPESTATUS[0]}"
 set -e
