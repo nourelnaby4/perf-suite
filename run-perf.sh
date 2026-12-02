@@ -81,6 +81,7 @@ RUN_DIR="${SCRIPT_DIR}/results/${RUN_ID}"
 mkdir -p "${RUN_DIR}"
 
 ATOP_RAW="${RUN_DIR}/atop.raw"
+ATOP_REPORT="${RUN_DIR}/atop-report.txt"
 K6_LOG="${RUN_DIR}/k6.log"
 SUMMARY_JSON="${RUN_DIR}/summary.json"
 SUMMARY_TXT="${RUN_DIR}/summary.txt"
@@ -204,7 +205,9 @@ echo "  k6 full log : ${K6_LOG}"
 echo "  Run meta    : ${META_FILE}"
 
 if [[ "${ATOP_ENABLED}" == "true" && -f "${ATOP_RAW}" ]]; then
+  COLUMNS=140 atop -r "${ATOP_RAW}" > "${ATOP_REPORT}" 2>/dev/null || true
   echo "  atop raw    : ${ATOP_RAW}"
+  echo "  atop text   : ${ATOP_REPORT}"
   echo "------------------------------------------------------------"
   echo "Inspect atop for this exact test window (${START_HM} - ${END_HM}):"
   echo "  Interactive : atop -r \"${ATOP_RAW}\" -b ${START_HM} -e ${END_HM}"
